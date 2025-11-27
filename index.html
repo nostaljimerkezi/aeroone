@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AeroOne OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Trebuchet+MS&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      body {
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        overflow: hidden;
+        user-select: none;
+        background-color: #000;
+        touch-action: none; /* Prevent browser gestures globally */
+        -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+      }
+      
+      /* Aero Glass Effect */
+      .aero-glass {
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.7) 0%,
+          rgba(255, 255, 255, 0.4) 40%,
+          rgba(255, 255, 255, 0.2) 41%,
+          rgba(255, 255, 255, 0.5) 100%
+        );
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 5px 15px rgba(0, 0, 0, 0.3);
+        border-radius: 8px 8px 0 0;
+      }
+
+      /* Glossy Button */
+      .btn-gloss {
+        background: linear-gradient(
+          to bottom,
+          #e6f0fa 0%,
+          #bce0ee 50%,
+          #8cbce6 51%,
+          #bce0ee 100%
+        );
+        border: 1px solid #5c9ccc;
+        border-radius: 4px;
+        box-shadow: inset 0 1px 0 #fff;
+        color: #1e3c5c;
+        transition: all 0.2s;
+        text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+      }
+      .btn-gloss:hover {
+        filter: brightness(1.1);
+        box-shadow: 0 0 5px rgba(66, 165, 245, 0.5);
+      }
+      .btn-gloss:active {
+        background: linear-gradient(to bottom, #8cbce6 0%, #bce0ee 100%);
+      }
+
+      /* Taskbar Styling */
+      .taskbar-bg {
+        background: linear-gradient(
+          to bottom,
+          rgba(28, 64, 102, 0.9) 0%,
+          rgba(0, 0, 0, 0.8) 10%,
+          rgba(0, 0, 0, 0.9) 100%
+        );
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        backdrop-filter: blur(5px);
+      }
+
+      /* Desktop Icons */
+      .desktop-icon:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 4px;
+      }
+      
+      /* Make icons easier to tap on mobile */
+      .desktop-icon:active {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Animations */
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin-slow 8s linear infinite;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      
+      .scanline {
+        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+        background-size: 100% 4px;
+        pointer-events: none;
+      }
+
+      /* Scrollbar Styling for internal windows */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #888; 
+        border-radius: 6px;
+        border: 2px solid #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
